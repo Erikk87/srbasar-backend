@@ -1,5 +1,8 @@
 # Audit der Produktionsabhängigkeiten
 
+> Nachtrag 28.11.2026: `exceljs`, `handlebars`, `nodemailer`, `bcryptjs` und `jsonwebtoken` sind mit Ballers Club
+> und Login entfernt. Was unten dazu steht, ist erledigt; `npm run audit:production` meldet noch 5 mittlere Funde.
+
 Stand 02.11.2026. Der Schritt `npm run audit:production` in `ci-cd.yml` schlägt bei `high` und `critical` fehl.
 
 | | kritisch | hoch | mittel |
