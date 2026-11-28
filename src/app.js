@@ -2,14 +2,10 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const { requestLog } = require('./utils/requestLog');
-const { User } = require('./models');
 require('dotenv').config();
 
 const healthRoutes = require('./routes/healthRoutes');
 const spieleRoutes = require('./routes/spieleRoutes');
-const userRoutes = require('./routes/userRoutes');
-const vereinRoutes = require('./routes/vereinRoutes');
-const adminRoutes = require('./routes/adminRoutes');
 const { sequelize } = require('./config/database');
 const cronService = require('./services/cronService');
 
@@ -40,9 +36,9 @@ app.use(cors({
       callback(new Error('CORS Policy: Origin nicht erlaubt'));
     }
   },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'sentry-trace', 'baggage'],
+  methods: ['GET', 'OPTIONS'],
+  // sentry-trace/baggage: ältere, noch im Browser gespeicherte Stände der Oberfläche schicken sie mit
+  allowedHeaders: ['Content-Type', 'X-Requested-With', 'Accept', 'sentry-trace', 'baggage'],
   preflightContinue: false,
   optionsSuccessStatus: 200
 }));
@@ -54,14 +50,9 @@ app.use(helmet({
 }));
 
 app.use(requestLog());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
 app.use('/v1/health', healthRoutes);
 app.use('/v1/spiele', spieleRoutes);
-app.use('/v1/users', userRoutes);
-app.use('/v1/vereine', vereinRoutes);
-app.use('/v1/admin', adminRoutes);
 
 // Swagger JSON
 app.get('/swagger.json', (req, res) => {

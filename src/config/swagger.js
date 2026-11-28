@@ -4,166 +4,17 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'SR-Basar Backend API',
+      title: 'API der NBBV-Spielebörse',
       version: '1.0.0',
-      description: 'Backend-API für das Srbasar-System zur Verwaltung von Basketball-Spielen und Schiedsrichtern',
-      contact: {
-        name: 'Srbasar Team',
-        email: 'info@srbasar.de'
-      }
+      description: 'Offen angebotene Schiedsrichter-Spiele aus TeamSL'
     },
     servers: [
-      {
-        url: 'http://localhost:3000',
-        description: 'Entwicklungsserver'
-      },
-      {
-        url: 'https://api.srbasar.de',
-        description: 'Produktionsserver'
-      }
+      { url: 'https://nbbv-sr-basar.de/api', description: 'Prod' },
+      { url: 'https://nbbv-sr-basar.de/dev/api', description: 'Dev' },
+      { url: 'http://localhost:3000', description: 'Lokal' }
     ],
     components: {
-      securitySchemes: {
-        bearerAuth: {
-          type: 'http',
-          scheme: 'bearer',
-          bearerFormat: 'JWT',
-          description: 'JWT-Token für Authentifizierung'
-        }
-      },
       schemas: {
-        User: {
-          type: 'object',
-          properties: {
-            id: {
-              type: 'integer',
-              description: 'Eindeutige ID des Benutzers'
-            },
-            username: {
-              type: 'string',
-              description: 'Benutzername'
-            },
-            email: {
-              type: 'string',
-              format: 'email',
-              description: 'E-Mail-Adresse'
-            },
-            name: {
-              type: 'string',
-              description: 'Vollständiger Name'
-            },
-            role: {
-              type: 'string',
-              enum: ['user', 'moderator', 'admin'],
-              description: 'Benutzerrolle'
-            },
-            isActive: {
-              type: 'boolean',
-              description: 'Benutzer ist aktiv'
-            },
-            lastLogin: {
-              type: 'string',
-              format: 'date-time',
-              description: 'Letzter Login'
-            },
-            createdAt: {
-              type: 'string',
-              format: 'date-time',
-              description: 'Erstellungsdatum'
-            },
-            updatedAt: {
-              type: 'string',
-              format: 'date-time',
-              description: 'Letztes Update'
-            }
-          }
-        },
-        LoginRequest: {
-          type: 'object',
-          required: ['username', 'password'],
-          properties: {
-            username: {
-              type: 'string',
-              description: 'Benutzername oder E-Mail-Adresse'
-            },
-            password: {
-              type: 'string',
-              description: 'Passwort'
-            }
-          }
-        },
-        LoginResponse: {
-          type: 'object',
-          properties: {
-            success: {
-              type: 'boolean',
-              example: true
-            },
-            message: {
-              type: 'string',
-              example: 'Login erfolgreich'
-            },
-            data: {
-              type: 'object',
-              properties: {
-                user: {
-                  $ref: '#/components/schemas/User'
-                },
-                token: {
-                  type: 'string',
-                  description: 'JWT-Token für Authentifizierung'
-                }
-              }
-            }
-          }
-        },
-        ForgotPasswordRequest: {
-          type: 'object',
-          required: ['email'],
-          properties: {
-            email: {
-              type: 'string',
-              format: 'email',
-              description: 'E-Mail-Adresse des Benutzers'
-            }
-          }
-        },
-        ResetPasswordRequest: {
-          type: 'object',
-          required: ['resetToken', 'newPassword'],
-          properties: {
-            resetToken: {
-              type: 'string',
-              description: 'Gültiger Reset-Token'
-            },
-            newPassword: {
-              type: 'string',
-              description: 'Neues Passwort'
-            }
-          }
-        },
-        ProfileUpdateRequest: {
-          type: 'object',
-          properties: {
-            name: {
-              type: 'string',
-              description: 'Neuer Name'
-            },
-            email: {
-              type: 'string',
-              format: 'email',
-              description: 'Neue E-Mail-Adresse'
-            },
-            currentPassword: {
-              type: 'string',
-              description: 'Aktuelles Passwort (nur bei Passwort-Änderung erforderlich)'
-            },
-            newPassword: {
-              type: 'string',
-              description: 'Neues Passwort'
-            }
-          }
-        },
         Spiel: {
           type: 'object',
           properties: {
