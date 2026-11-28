@@ -73,7 +73,6 @@ jobs:
             --exclude 'node_modules' \
             --exclude '.env' \
             --exclude '.env.sample' \
-            --exclude '.env.ballersclub' \
             --exclude 'db/database.sqlite' \
             --exclude 'logs' \
             --exclude '.DS_Store' \

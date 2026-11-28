@@ -1,15 +1,10 @@
 const path = require('path');
 
-// ops/deploy.sh setzt beide Pfade explizit; ohne Umgebungsvariablen läuft
-// die App direkt aus diesem Verzeichnis (z. B. bei Forks mit eigenem Deployment).
-const applicationRoot = process.env.SRBASAR_BACKEND_ROOT || __dirname;
-const currentDirectory = process.env.SRBASAR_BACKEND_CURRENT || __dirname;
-
 module.exports = {
   apps: [{
     name: 'srbasar-backend',
-    cwd: currentDirectory,
-    script: path.join(applicationRoot, 'src/app.js'),
+    cwd: __dirname,
+    script: path.join(__dirname, 'src/app.js'),
     instances: 2,
     exec_mode: 'cluster',
     watch: false,
