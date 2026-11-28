@@ -19,8 +19,7 @@
     "test": "jest",
     "db:migrate": "sequelize-cli db:migrate",
     "db:migrate:location": "node ops/migrate.js",
-    "db:backfill:location": "node ops/backfillLocations.js",
-    "db:seed": "sequelize-cli db:seed:all"
+    "db:backfill:location": "node ops/backfillLocations.js"
   },
   "dependencies": {
     "axios": "^1.6.0",
