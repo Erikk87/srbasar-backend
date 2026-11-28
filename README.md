@@ -26,9 +26,6 @@
 
 Express.js Backend mit Sequelize und MySQL/MariaDB für das Srbasar-System zur Verwaltung von Basketball-Spielen und Schiedsrichtern.
 
-Das eigenständige [Ballers-Club-Modul](docs/ballersclub.md) ergänzt den Basar um
-offene Turniere aus Google Sheets, eine separate ENV und dauerhafte Hallen-Mappings.
-
 ## 🚀 Schnellstart
 
 ### Voraussetzungen

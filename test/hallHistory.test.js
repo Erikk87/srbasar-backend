@@ -1,42 +1,11 @@
-const { Hall, Spiel, BallersHallMapping, BallersTournament, GeocodingCache } = require('../src/models');
-const { Op } = require('sequelize');
+const { Hall, Spiel, GeocodingCache } = require('../src/models');
 const { sequelize } = require('../src/config/database');
-const { resolveHalls, confirmMapping } = require('../src/modules/ballersclub/hallRepository');
 const { rememberVenue } = require('../src/repositories/hallRepository');
 const geocodingRepository = require('../src/repositories/geocodingRepository');
 const { GeocodingService } = require('../src/services/geocodingService');
 const { ensureHallHistory } = require('../ops/migrate');
 
 afterEach(() => jest.restoreAllMocks());
-
-test('confirmed mappings update only matching source aliases in the same transaction', async () => {
-  const transaction = {};
-  jest.spyOn(sequelize, 'transaction').mockImplementation(callback => callback(transaction));
-  jest.spyOn(Hall, 'findByPk').mockResolvedValue({ id: 8, name: 'Adalbertstraße, unten' });
-  const mapping = { id: 4, update: jest.fn() };
-  jest.spyOn(BallersHallMapping, 'findOrCreate').mockResolvedValue([mapping]);
-  jest.spyOn(BallersTournament, 'findAll').mockResolvedValue([
-    { id: 'a', locationRaw: 'Adalbertstraße' }, { id: 'b', locationRaw: 'Adalbertstraße (Anschluss) <<<<<' }, { id: 'c', locationRaw: 'Arkonaplatz' }
-  ]);
-  jest.spyOn(BallersTournament, 'update').mockResolvedValue([2]);
-  expect(await confirmMapping('source', 'Adalbertstraße', 8)).toMatchObject({ hallId: 8, updatedEvents: 2 });
-  expect(mapping.update).toHaveBeenCalledWith(expect.objectContaining({ hallId: 8, manual: true }), { transaction });
-  expect(BallersTournament.update.mock.calls[0][1].where.id[Op.in]).toEqual(['a', 'b']);
-  expect(BallersTournament.findAll.mock.calls[0][0].where).toEqual({ sourceKey: 'source' });
-  await expect(confirmMapping('source', 'Hall', '8;DROP')).rejects.toThrow('Ungültige Hallen-ID');
-});
-
-test('manual hall choices and explicit non-matches survive every import', async () => {
-  jest.spyOn(Hall, 'findAll').mockResolvedValue([{ id: 3, name: 'Known' }]);
-  const assigned = { manual: true, hallId: 3, update: jest.fn() };
-  const blocked = { manual: true, hallId: null, update: jest.fn() };
-  const lookup = jest.spyOn(BallersHallMapping, 'findOrCreate').mockResolvedValueOnce([assigned]).mockResolvedValueOnce([blocked]);
-  const result = await resolveHalls([{ locationRaw: 'Alias' }, { locationRaw: 'Alias (Anschluss)' }, { locationRaw: 'Known' }], 'source', {});
-  expect(result.map(row => row.hallId)).toEqual([3, 3, null]);
-  expect(lookup).toHaveBeenCalledTimes(2);
-  expect(assigned.update.mock.calls[0][0]).not.toHaveProperty('hallId');
-  expect(blocked.update.mock.calls[0][0]).not.toHaveProperty('hallId');
-});
 
 test('history updates retain existing coordinates when a source omits them', async () => {
   const hall = { id: 8, update: jest.fn() };
