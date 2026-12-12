@@ -47,7 +47,7 @@ Geocoding-Dienst aus, bleibt das Spiel ohne Koordinaten und wird beim nächsten 
   [docs/dependency-audit.md](docs/dependency-audit.md).
 - **`.env`** liegt nur auf dem Server. `TEAM_SL_VERBAND_ID=7` (NBBV) setzen, sonst lädt der Abgleich Berlin.
 - Der Abgleich läuft als Cron-Job in der App (alle 5, 15 und 30 Minuten, je nach Umfang).
-- Offene Punkte: [OFFENE-PUNKTE.md in nbbv-webservices](https://github.com/Erikk87/nbbv-webservices/blob/main/OFFENE-PUNKTE.md).
+- Offene Punkte aller NBBV-Projekte: `nbbv-webservices/docs/OFFENE-PUNKTE.md` (nur lokal, nicht auf GitHub).
 
 ## 📄 Lizenz
 
